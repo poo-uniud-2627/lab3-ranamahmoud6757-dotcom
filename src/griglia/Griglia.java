@@ -1,7 +1,7 @@
 // Ultimate Tris — Programmazione Orientata agli Oggetti e Laboratori, Udine, a.a. 2026-27
 // Consegna 6: la Griglia<T>. Scadenza: domenica 29 novembre 2026. Il pezzo mancante: i campi e i corpi dei metodi.
 package griglia;
-
+import java.util.Iterator;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,7 +12,7 @@ import java.util.List;
  * IL PEZZO MANCANTE: i campi e i corpi dei metodi segnati «scrivete qui». I contratti sono nei commenti.
  * Non cambiate le intestazioni dei metodi (nome, parametri, tipo restituito) né quella della classe.
  */
-public class Griglia<T> {
+public class Griglia<T> implements Iterable<T>{
     // scrivete qui i campi che vi servono
     private final int righeGriglia;
     private final int colonneGriglia;
@@ -197,4 +197,14 @@ public class Griglia<T> {
         }
         return s.toString();
     }
+    @Override
+public Iterator<T> iterator() {
+    List<T> valori = new ArrayList<>();
+    for (T valore : griglia) {
+        if (valore != null) {
+            valori.add(valore);
+        }
+    }
+    return valori.iterator();
+}
 }
